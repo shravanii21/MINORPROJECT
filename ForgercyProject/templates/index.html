@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Forgery Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="main-container">
+
+    <div class="card">
+        <h1>🔍 Forgery Detection System</h1>
+        <p class="subtitle">Aadhar Card Verification using AI</p>
+
+        <form method="POST" enctype="multipart/form-data">
+            <div class="upload-box">
+                <input type="file" name="image" required>
+            </div>
+            <button type="submit">Upload & Detect</button>
+        </form>
+
+        {% if image_path %}
+        <div class="result-section">
+
+            <img src="{{ image_path }}" alt="Uploaded Image">
+
+            <h2 class="{{ 'real' if result=='REAL IMAGE' else 'fake' }}">
+                {{ result }}
+            </h2>
+
+            <p class="confidence">Confidence: {{ confidence }}%</p>
+
+        </div>
+        {% endif %}
+    </div>
+
+</div>
+
+</body>
+</html>
